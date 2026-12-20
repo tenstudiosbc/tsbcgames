@@ -297,3 +297,121 @@ a { color: inherit; }
   .nav-links li a { display:block; padding:12px 4px; }
   .nav-links .nav-cta { display:inline-block; margin-top:6px; }
 }
+
+/* Sandy State Stories archive and history timeline. */
+.history-section {
+  padding: 110px 0 120px;
+  border-top: 1px solid rgba(255,255,255,.07);
+  background: linear-gradient(180deg, rgba(213,163,78,.035), transparent 38%);
+}
+.history-heading { max-width: 760px; margin: 42px 0 65px; }
+.history-heading h2 {
+  margin: 0 0 24px;
+  font-family: var(--sss-display);
+  font-size: clamp(3.2rem, 7vw, 6rem);
+  font-weight: 900;
+  letter-spacing: .015em;
+  line-height: .88;
+}
+.history-heading h2 span { color: var(--sss-accent); }
+.history-intro { max-width: 690px; color: var(--sss-muted); font-size: 1rem; }
+.history-timeline {
+  position: relative;
+  display: grid;
+  gap: 22px;
+  max-width: 900px;
+}
+.history-timeline::before {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 73px;
+  width: 1px;
+  background: var(--sss-line);
+  content: "";
+}
+.history-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+.history-year {
+  position: relative;
+  z-index: 1;
+  padding-top: 25px;
+  color: var(--sss-accent);
+  font-family: var(--sss-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+.history-year::after {
+  position: absolute;
+  top: 34px;
+  right: -6px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--sss-accent);
+  border-radius: 50%;
+  background: var(--sss-bg);
+  content: "";
+}
+.history-card {
+  padding: 27px 30px 29px;
+  border: 1px solid rgba(213,163,78,.17);
+  background: rgba(25,25,22,.72);
+}
+.history-tag, .archive-note-label {
+  color: var(--sss-accent);
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.history-card h3 {
+  margin: 7px 0 10px;
+  font-family: var(--sss-display);
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: .035em;
+}
+.history-card p, .archive-note p {
+  margin: 0;
+  color: var(--sss-muted);
+  font-size: .9rem;
+}
+.history-source-note {
+  display: inline-block;
+  margin-top: 17px;
+  color: rgba(240,238,231,.55);
+  font-size: .72rem;
+}
+.history-link {
+  display: inline-flex;
+  gap: 10px;
+  margin-top: 19px;
+  color: var(--sss-accent);
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-decoration: none;
+}
+.history-link:hover { color: var(--sss-text); }
+.archive-note {
+  max-width: 900px;
+  margin-top: 38px;
+  padding: 25px 28px;
+  border-left: 2px solid var(--sss-accent);
+  background: rgba(213,163,78,.055);
+}
+.archive-note p { margin-top: 9px; }
+@media (max-width: 700px) {
+  .history-section { padding: 85px 0 90px; }
+  .history-heading { margin: 32px 0 42px; }
+  .history-entry { grid-template-columns: 48px 1fr; gap: 15px; }
+  .history-timeline::before { left: 47px; }
+  .history-year { font-size: 1.05rem; }
+  .history-year::after { right: -6px; }
+  .history-card { padding: 21px 19px 23px; }
+  .archive-note { padding: 21px; }
+}
