@@ -2,7 +2,6 @@
 (function () {
   "use strict";
   const components = [
-    ["navbar", "components/navbar.html"],
     ["hero", "components/hero.html"],
     ["about", "components/about.html"],
     ["projects", "components/projects.html"],
