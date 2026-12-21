@@ -527,3 +527,54 @@ p, h1, h2, h3, a, strong { overflow-wrap: anywhere; }
   .sss-logo { max-height: 125px; }
   .hero h1 { font-size: clamp(2.5rem, 6vw, 4rem); }
 }
+
+
+/* Final viewport and tablet navigation corrections. */
+html, body { max-width: 100%; overflow-x: clip; }
+#navbar-mount, .navbar { width: 100%; max-width: 100%; }
+.navbar { box-sizing: border-box; }
+.nav-brand { flex: 0 1 auto; min-width: 0; }
+.nav-brand-name { white-space: nowrap; }
+.nav-links { flex: 0 1 auto; }
+.nav-links li { min-width: 0; }
+.hero, .return-section, .engine-section, .history-section, .closing-section { max-width: 100%; }
+.return-section, .engine-grid, .history-entry { min-width: 0; }
+.return-copy, .engine-detail, .history-card { min-width: 0; }
+.engine-detail > div:last-child { min-width: 0; }
+.return-stamp { max-width: 100%; }
+.history-timeline { width: 100%; }
+.history-card { overflow-wrap: anywhere; }
+.history-link { align-items: baseline; }
+
+@media (max-width: 1024px) {
+  .navbar { min-height: 64px; }
+  .nav-toggle { display: block; flex: 0 0 42px; }
+  .nav-links {
+    position: absolute; top: 64px; left: 0; right: 0;
+    display: none; flex-direction: column; align-items: stretch; gap: 0;
+    max-height: calc(100svh - 64px); overflow-y: auto;
+    padding: 10px 24px 18px; background: rgba(16,16,15,.98);
+    border-bottom: 1px solid var(--sss-line);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links li a { display: block; padding: 12px 4px; font-size: .75rem; }
+  .nav-links .nav-cta { display: inline-block; width: fit-content; margin-top: 6px; }
+}
+@media (max-width: 700px) {
+  .navbar { padding-left: 18px; padding-right: 18px; }
+  .nav-links { padding-left: 18px; padding-right: 18px; }
+  .hero { min-height: 100svh; }
+  .return-section { grid-template-columns: minmax(0, 1fr); }
+  .engine-grid { grid-template-columns: minmax(0, 1fr); }
+  .history-entry { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
+  .history-timeline::before { left: 39px; }
+  .history-year::after { right: -6px; }
+  .site-footer { flex-wrap: wrap; }
+}
+@media (max-width: 360px) {
+  .nav-brand-name { font-size: .82rem; }
+  .nav-logo { width: 28px; height: 28px; }
+  .history-entry { grid-template-columns: 34px minmax(0, 1fr); gap: 9px; }
+  .history-timeline::before { left: 33px; }
+  .history-card { padding-left: 12px; padding-right: 12px; }
+}
